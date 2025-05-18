@@ -6,10 +6,10 @@
     "npm": "^9 || ^10"
   },
   "scripts": {
-    "start": "ts-node ./scripts/start/start.ts",
-    "start:preview": "npm run start -- --preview",
+    "start": "node init && ts-node ./scripts/start/start.ts",
+    "start:preview": "node init && npm run start -- --preview",
     "extract": "formatjs extract \"src/**/*.{ts,tsx}\" --out-file dist/messages_en.json",
-    "build": "webpack --config webpack.config.ts --mode production && npm run extract",
+    "build": "node init && webpack --config webpack.config.ts --mode production && npm run extract",
     "lint:types": "tsc",
     "lint": "eslint .",
     "lint:strict": "eslint . --max-warnings=0",
